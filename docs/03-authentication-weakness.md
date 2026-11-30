@@ -1,4 +1,4 @@
-# Demonstration 3 — Authentication Weakness (CWE-307)
+# Demonstration 3 - Authentication Weakness (CWE-307)
 
 ## 1. Objective
 Investigate protections against repeated unsuccessful authentication attempts in DVWA, comparing the Low and Impossible implementations.
@@ -38,9 +38,9 @@ The observed Impossible response duration is consistent with the configured rand
 
 ## 6. Evidence
 Suggested repository paths (presence in the repository has not yet been verified):
-- `evidence/screenshots/07-brute-low-failure.png` — invalid credentials rejected.
-- `evidence/screenshots/08-brute-low-success.png` — valid credentials accepted.
-- `evidence/screenshots/09-brute-impossible-failure.png` — protected failure response.
+- `evidence/screenshots/07-brute-low-failure.png` - invalid credentials rejected.
+- `evidence/screenshots/08-brute-low-success.png` - valid credentials accepted.
+- `evidence/screenshots/09-brute-impossible-failure.png` - protected failure response.
 
 Redact credentials, session tokens and sensitive URL parameters before committing screenshots.
 

@@ -1,4 +1,4 @@
-# Kubernetes Security Lab — DVWA
+# Kubernetes Security Lab - DVWA
 
 AccuKnox Solution Engineer Trainee practical assignment.
 

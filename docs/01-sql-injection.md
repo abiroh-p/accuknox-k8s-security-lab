@@ -1,4 +1,4 @@
-# Demonstration 1 — SQL Injection (CWE-89)
+# Demonstration 1 - SQL Injection (CWE-89)
 
 ## 1. Objective
 Investigate unsafe SQL query construction in DVWA and compare the Low and Impossible security implementations in a controlled Kubernetes laboratory.
@@ -35,9 +35,9 @@ The Low response exposed `mysqli_sql_exception`, an internal filesystem path and
 
 ## 6. Evidence
 Suggested repository paths (presence in the repository has not yet been verified):
-- `evidence/screenshots/01-sqli-baseline.png` — successful lookup.
-- `evidence/screenshots/02-sqli-low-exception.png` — error response, if captured.
-- `evidence/screenshots/03-sqli-impossible.png` — protected response, if captured.
+- `evidence/screenshots/01-sqli-baseline.png` - successful lookup.
+- `evidence/screenshots/02-sqli-low-exception.png` - error response, if captured.
+- `evidence/screenshots/03-sqli-impossible.png` - protected response, if captured.
 
 ## 7. Potential security impact
 Unsafe SQL construction can compromise database confidentiality and integrity, depending on query behavior and database privileges. Detailed error disclosure (CWE-209) also reveals internal implementation information. Unauthorized retrieval or modification of records was not demonstrated.

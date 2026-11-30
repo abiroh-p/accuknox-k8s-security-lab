@@ -1,4 +1,4 @@
-# Demonstration 2 — Reflected Cross-Site Scripting (CWE-79)
+# Demonstration 2 - Reflected Cross-Site Scripting (CWE-79)
 
 ## 1. Objective
 Investigate unsafe reflection of user input into HTML and verify the effect of context-appropriate output encoding in DVWA.
@@ -34,9 +34,9 @@ The supplied screenshots show that the Low implementation interprets user-contro
 
 ## 6. Evidence
 Suggested repository paths (presence in the repository has not yet been verified):
-- `evidence/screenshots/04-xss-baseline.png` — ordinary greeting.
-- `evidence/screenshots/05-xss-low-rendering.png` — formatting interpreted.
-- `evidence/screenshots/06-xss-impossible-rendering.png` — formatting displayed literally.
+- `evidence/screenshots/04-xss-baseline.png` - ordinary greeting.
+- `evidence/screenshots/05-xss-low-rendering.png` - formatting interpreted.
+- `evidence/screenshots/06-xss-impossible-rendering.png` - formatting displayed literally.
 
 ## 7. Potential security impact
 Unsafe HTML reflection can allow unauthorized modification of page content and, under applicable browser and policy conditions, execution of untrusted script in the application's origin. These consequences may affect user trust and confidentiality. Script execution and data exposure were not demonstrated.
