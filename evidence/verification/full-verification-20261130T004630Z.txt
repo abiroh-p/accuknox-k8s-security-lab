@@ -1,0 +1,56 @@
+[INFO] Starting Kubernetes lab verification
+
+[CHECK] Kubernetes nodes
+NAME                         STATUS   ROLES           AGE   VERSION
+accuknox-lab-control-plane   Ready    control-plane   16h   v1.37.0
+node/accuknox-lab-control-plane condition met
+
+[CHECK] Lab namespace
+NAME       STATUS   AGE
+dvwa-lab   Active   16h
+
+[CHECK] Database Secret
+NAME             TYPE     DATA   AGE
+mariadb-secret   Opaque   3      16h
+
+[CHECK] Deployment availability
+deployment "mariadb" successfully rolled out
+deployment "dvwa" successfully rolled out
+
+[CHECK] Pods
+NAME                     READY   STATUS    RESTARTS       AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+dvwa-76f8f998db-jbj92    1/1     Running   2 (106m ago)   8h    10.244.0.2   accuknox-lab-control-plane   <none>           <none>
+mariadb-889ff8c9-gg27k   1/1     Running   2 (106m ago)   8h    10.244.0.3   accuknox-lab-control-plane   <none>           <none>
+
+[CHECK] Services
+NAME      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+dvwa      ClusterIP   10.96.3.231     <none>        80/TCP     8h
+mariadb   ClusterIP   10.96.229.249   <none>        3306/TCP   8h
+
+[CHECK] EndpointSlices
+NAME            ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+dvwa-h8vn8      IPv4          80      10.244.0.2   8h
+mariadb-kwvd4   IPv4          3306    10.244.0.3   8h
+
+[CHECK] Container images
+POD                      IMAGE                           IMAGE_ID
+dvwa-76f8f998db-jbj92    ghcr.io/digininja/dvwa:latest   ghcr.io/digininja/dvwa@sha256:61167ec23fbf861f7d96a7beb4be3612d043d48dbc6b239d4f90d7e8cdff8115
+mariadb-889ff8c9-gg27k   mariadb:10.11                   docker.io/library/mariadb@sha256:aed943ea1f5904cc600bc1459fb25fe09b1a4cf76b6c1ef9a65af57a8b9f1738
+
+[CHECK] Container restart information
+POD                      RESTARTS   LAST_REASON   EXIT_CODE
+dvwa-76f8f998db-jbj92    2          Unknown       255
+mariadb-889ff8c9-gg27k   2          Unknown       255
+
+[CHECK] Database connectivity
+DATABASE()	VERSION()
+dvwa	10.11.20-MariaDB-ubu2204
+Tables_in_dvwa
+access_log
+guestbook
+security_log
+users
+
+[SUCCESS] Infrastructure verification commands completed.
+[INFO] Review endpoint and database output.
+[INFO] Browser-based application verification is separate.

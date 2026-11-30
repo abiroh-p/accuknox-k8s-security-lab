@@ -1,0 +1,3 @@
+NAME                     READY   STATUS    RESTARTS        AGE     IP           NODE                         NOMINATED NODE   READINESS GATES
+dvwa-76f8f998db-jbj92    1/1     Running   2 (5m59s ago)   6h30m   10.244.0.2   accuknox-lab-control-plane   <none>           <none>
+mariadb-889ff8c9-gg27k   1/1     Running   2 (5m59s ago)   6h48m   10.244.0.3   accuknox-lab-control-plane   <none>           <none>

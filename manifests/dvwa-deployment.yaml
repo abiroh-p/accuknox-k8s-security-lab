@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: dvwa
+  namespace: dvwa-lab
+  labels:
+    app: dvwa
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: dvwa
+
+  template:
+    metadata:
+      labels:
+        app: dvwa
+
+    spec:
+      automountServiceAccountToken: false
+
+      containers:
+        - name: dvwa
+          image: ghcr.io/digininja/dvwa@sha256:61167ec23fbf861f7d96a7beb4be3612d043d48dbc6b239d4f90d7e8cdff8115
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 80
+
+          env:
+            - name: DB_SERVER
+              value: "mariadb"
+
+            - name: DB_PORT
+              value: "3306"
+
+            - name: DB_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mariadb-secret
+                  key: db-name
+
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mariadb-secret
+                  key: db-user
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mariadb-secret
+                  key: db-password
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          startupProbe:
+            httpGet:
+              path: /login.php
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+
+          readinessProbe:
+            httpGet:
+              path: /login.php
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3

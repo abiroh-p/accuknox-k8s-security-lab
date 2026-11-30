@@ -1,0 +1,3 @@
+NAME      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+dvwa      ClusterIP   10.96.3.231     <none>        80/TCP     6h27m
+mariadb   ClusterIP   10.96.229.249   <none>        3306/TCP   6h43m

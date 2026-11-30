@@ -1,0 +1,55 @@
+[INFO] Starting DVWA Kubernetes lab setup
+Creating cluster "accuknox-validation" ...
+ • Ensuring node image (kindest/node:v1.37.0) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.37.0) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 5m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 5m0s for control-plane = Ready ⏳
+ • Ready after 18s 💚
+Set kubectl context to "kind-accuknox-validation"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-accuknox-validation
+
+Thanks for using kind! 😊
+NAME                                STATUS   ROLES           AGE   VERSION
+accuknox-validation-control-plane   Ready    control-plane   29s   v1.37.0
+namespace/dvwa-lab created
+secret/mariadb-secret created
+[INFO] Database Secret created
+service/mariadb created
+deployment.apps/mariadb created
+Waiting for deployment "mariadb" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mariadb" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mariadb" successfully rolled out
+service/dvwa created
+deployment.apps/dvwa created
+Waiting for deployment "dvwa" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dvwa" successfully rolled out
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/dvwa-798d96785b-ssmbv      1/1     Running   0          40s
+pod/mariadb-764b49c9bd-svt48   1/1     Running   0          76s
+
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/dvwa      ClusterIP   10.96.122.106   <none>        80/TCP     40s
+service/mariadb   ClusterIP   10.96.231.40    <none>        3306/TCP   76s
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/dvwa      1/1     1            1           40s
+deployment.apps/mariadb   1/1     1            1           76s
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/dvwa-798d96785b      1         1         1       40s
+replicaset.apps/mariadb-764b49c9bd   1         1         1       76s
+[SUCCESS] Kubernetes deployment completed
+[INFO] Application database initialization may still be required.
+[INFO] Access DVWA only through private port forwarding.

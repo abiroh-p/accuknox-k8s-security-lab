@@ -1,0 +1,35 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Sensitive credentials
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.yaml
+secret.yaml
+mariadb-secret.yaml
+kubeconfig
+kubeconfig.yaml
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+*.log
+__pycache__/
+
+# Local archives
+*.zip
+*.tar
+*.tar.gz
